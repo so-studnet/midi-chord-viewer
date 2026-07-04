@@ -30,6 +30,19 @@ java -cp out Main
 
 起動後、MIDI入力デバイスの選択ダイアログが表示されるので、使用するキーボードを選択してください。
 
+## 配布用exeの作成(jpackage)
+
+ダブルクリックだけで起動できる自己完結型のexe(Javaランタイム同梱)を作成できます。JDK標準搭載の`jpackage`のみを使用し、追加のツールは不要です。
+
+```powershell
+javac -d out (Get-ChildItem -Recurse -Filter *.java src | ForEach-Object { $_.FullName })
+New-Item -ItemType Directory -Force -Path dist | Out-Null
+jar --create --file dist\midi-chord-viewer.jar --main-class Main -C out .
+jpackage --type app-image --input dist --name MidiChordViewer --main-jar midi-chord-viewer.jar --main-class Main --dest release --win-console
+```
+
+`release\MidiChordViewer\MidiChordViewer.exe` が生成されます。このフォルダごとコピー・配布すれば、Java未インストールのPCでも実行できます。
+
 ## ディレクトリ構成(MVC)
 
 ```
